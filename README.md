@@ -233,9 +233,8 @@ Install the following tools on your Linux or WSL2 build environment before start
 
 ## 11. Detailed Engineering Roadmap & Milestones
 
-*Timelines below assume solo, focused development (~15–20 hours/week). Full-time engineering cuts durations roughly in half.*
 
-### Phase 1: Minimum Viable V-Lang Compiler (`~4 – 6 weeks`)
+### Phase 1: Minimum Viable V-Lang Compiler 
 * **Goal:** Compile a freestanding `.vl` file into a raw 64-bit ELF object file with zero standard library dependencies.
 * **Deliverables:**
   1. Lexer and parser supporting functions, structs, pointers, `if`/`while`, arbitrary-width integers (`u1`–`u64`), and `asm volatile`.
@@ -243,7 +242,7 @@ Install the following tools on your Linux or WSL2 build environment before start
   3. `@packed` struct layout enforcement.
 * **Verification:** Compile a bare-metal test `.vl` file with `vlc` and verify clean freestanding machine code via `objdump -d`.
 
-### Phase 2: VishalKernel Boot, Memory & Interrupts (`~6 – 8 weeks`)
+### Phase 2: VishalKernel Boot, Memory & Interrupts 
 * **Goal:** Boot VishalKernel via Limine in QEMU, manage physical/virtual RAM, and handle CPU faults cleanly.
 * **Deliverables:**
   1. Higher-half linker script (`0xFFFFFFFF80000000`) and serial UART driver (`0x3F8`) printing boot logs.
@@ -251,7 +250,7 @@ Install the following tools on your Linux or WSL2 build environment before start
   3. Bitmap Physical Memory Manager (PMM), 4-level Virtual Memory Manager (VMM), and contiguous `@dma` allocator.
 * **Verification:** Trigger an intentional page fault in QEMU and confirm VishalKernel catches it, prints the faulting virtual address over serial, and halts cleanly.
 
-### Phase 3: Capability Security, Dual Scheduler & VRing IPC (`~8 – 10 weeks`)
+### Phase 3: Capability Security, Dual Scheduler & VRing IPC 
 * **Goal:** Run isolated processes communicating at zero-copy speed without traditional syscalls.
 * **Deliverables:**
   1. 64-bit `CNode` capability engine governing RAM regions, IRQs, and I/O ports.
@@ -259,7 +258,7 @@ Install the following tools on your Linux or WSL2 build environment before start
   3. Lock-free SPSC `VRing` shared-memory engine (`SQ`/`CQ`) with dedicated polling mode.
 * **Verification:** Spawn two isolated Ring 3 processes in QEMU passing 1,000,000 messages/sec over `VRing` with zero kernel buffer copies.
 
-### Phase 4: PCIe Bus, NVMe Storage & Multi-Architecture HAL (`~8 – 12 weeks`)
+### Phase 4: PCIe Bus, NVMe Storage & Multi-Architecture HAL 
 * **Goal:** Read/write real NVMe drives and port the kernel HAL to `ARM64` and `RISC-V`.
 * **Deliverables:**
   1. Native PCIe configuration space enumerator and IOMMU isolation setup.
@@ -267,7 +266,7 @@ Install the following tools on your Linux or WSL2 build environment before start
   3. Port `kernel/arch/` to `arm64` and `riscv64` and validate compile-time `.toml` profiles (`rocket_rt.toml` vs. `ai_server.toml`).
 * **Verification:** Boot the same VishalKernel codebase on both `qemu-system-x86_64` and `qemu-system-aarch64` and read a file from an emulated NVMe drive.
 
-### Phase 5: Native GPU/AI Compute, Adaptive UI & Universal Apps (`~12 – 16+ weeks`)
+### Phase 5: Native GPU/AI Compute, Adaptive UI & Universal Apps 
 * **Goal:** Execute GPU compute workloads directly over PCIe, render the adaptive compositor, and launch multi-ecosystem apps.
 * **Deliverables:**
   1. Map GPU PCIe BARs into `ai_runtime` and emit NVPTX/SPIR-V compute kernels from V-Lang `@kernel` functions.
